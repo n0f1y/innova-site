@@ -86,11 +86,11 @@ export function Header({ siteName, footer }: { siteName: string; footer: FooterI
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 text-paper transition-colors duration-300 ${open ? "bg-ink" : scrolled ? "bg-ink/85 backdrop-blur-md" : "bg-transparent"}`}
     >
-      <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-6 px-5 py-4 sm:px-10">
+      <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-6 px-5 py-3 sm:px-10 sm:py-2">
         <Link href="/" onClick={() => close()} className="flex items-center" aria-label={`${siteName}: на главную`}>
           {/* Белая версия логотипа для тёмного фона и фотографий */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/innovadar-white.svg" alt={siteName} width={208} height={74} className="h-12 w-auto sm:h-16" />
+          <img src="/brand/innovadar-white.svg" alt={siteName} width={208} height={74} className="h-14 w-auto sm:h-20" />
         </Link>
 
         <nav aria-label="Основное меню" className="hidden items-center gap-7 text-sm font-bold uppercase tracking-wide xl:flex">
