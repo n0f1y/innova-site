@@ -1,2 +1,2 @@
 // Название компании — меняется в одном месте
-export const SITE_NAME = "Иннова";
+export const SITE_NAME = "Инновадар";

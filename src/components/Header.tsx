@@ -88,9 +88,9 @@ export function Header({ siteName, footer }: { siteName: string; footer: FooterI
     >
       <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-6 px-5 py-4 sm:px-10">
         <Link href="/" onClick={() => close()} className="flex items-center" aria-label={`${siteName}: на главную`}>
-          {/* Логотип цвета акцента: шапка лежит на тёмном фоне и на фото */}
+          {/* Белая версия логотипа для тёмного фона и фотографий */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-lime.png" alt={siteName} width={700} height={250} className="h-12 w-auto sm:h-16" />
+          <img src="/brand/innovadar-white.svg" alt={siteName} width={208} height={74} className="h-12 w-auto sm:h-16" />
         </Link>
 
         <nav aria-label="Основное меню" className="hidden items-center gap-7 text-sm font-bold uppercase tracking-wide xl:flex">
