@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { disclaimer, footerDescription, nav } from "@/data/content";
@@ -7,8 +8,16 @@ import type { FooterInfo } from "@/lib/types";
 import { safeHref } from "@/lib/safe-url";
 import { contactRows } from "@/lib/contact-rows";
 
+const contactLinks = [
+  { label: "VK", text: "ВКонтакте", href: "https://vk.ru/innovadar", icon: "/brand/vk.svg" },
+  { label: "E-mail", text: "innovaesg@mail.ru", href: "mailto:innovaesg@mail.ru", icon: "/brand/mailru.svg" },
+];
+
 export function Footer({ siteName, footer }: { siteName: string; footer: FooterInfo }) {
   const [subscribed, setSubscribed] = useState(false);
+  const otherContacts = contactRows(footer).filter(
+    (row) => !contactLinks.some((link) => link.label === row.label),
+  );
 
   return (
     <footer id="contacts" className="relative z-10 scroll-mt-20 border-t border-paper/15 bg-ink text-paper">
@@ -22,7 +31,7 @@ export function Footer({ siteName, footer }: { siteName: string; footer: FooterI
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wide text-lime">Контакты</h3>
           <dl className="mt-4 space-y-2 text-sm font-medium leading-relaxed">
-            {contactRows(footer).map((r) => (
+            {otherContacts.map((r) => (
               <div key={r.label} className="flex gap-2">
                 <dt className="text-paper/60">{r.label}:</dt>
                 <dd>
@@ -35,6 +44,19 @@ export function Footer({ siteName, footer }: { siteName: string; footer: FooterI
               </div>
             ))}
           </dl>
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+            {contactLinks.map(({ text, href, icon }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
+                >
+                  <Image src={icon} alt="" width={24} height={24} />
+                  {text}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
