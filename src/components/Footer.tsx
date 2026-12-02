@@ -24,7 +24,7 @@ export function Footer({ siteName, footer }: { siteName: string; footer: FooterI
       <div className="mx-auto grid max-w-[100rem] grid-cols-1 gap-12 px-5 py-16 sm:px-10 lg:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-lime-slogan.png" alt={siteName} width={800} height={285} loading="lazy" className="h-28 w-auto" />
+          <img src="/brand/innovadar-white.svg" alt={siteName} width={208} height={74} loading="lazy" className="h-auto w-56 max-w-full" />
           <p className="mt-4 max-w-xs text-sm font-medium leading-relaxed text-paper/70">{footerDescription}</p>
         </div>
 

@@ -90,7 +90,7 @@ export function mapRemote(remote: Remote, defaults: SiteContent): SiteContent {
   });
 
   return {
-    siteName: s?.siteName || defaults.siteName,
+    siteName: s?.siteName && !/^иннова$/iu.test(s.siteName.trim()) ? s.siteName : defaults.siteName,
     conditions: s?.conditions ?? defaults.conditions,
     tariffs: s?.tariffs ?? defaults.tariffs,
     rent: s?.rent ?? defaults.rent,
