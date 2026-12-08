@@ -127,3 +127,17 @@ export function getReadiness(answers: boolean[]) {
   if (risks.some((risk) => risk.formal) || risks.length >= 3) return { status: "revise", risks } as const;
   return { status: "ready", risks } as const;
 }
+
+export type DiagnosticResult = {
+  routes: ReturnType<typeof getRoutes>;
+  readiness: ReturnType<typeof getReadiness>;
+};
+
+export function evaluateDiagnostic(routing: unknown, diagnosis: unknown): DiagnosticResult | null {
+  if (!Array.isArray(routing) || routing.length !== routingQuestions.length ||
+      !routing.every((answer, index) => Number.isInteger(answer) && answer >= 0 && answer < routingQuestions[index].options.length) ||
+      !Array.isArray(diagnosis) || diagnosis.length !== diagnosticQuestions.length ||
+      !diagnosis.every((answer) => typeof answer === "boolean")) return null;
+
+  return { routes: getRoutes(routing), readiness: getReadiness(diagnosis) };
+}
