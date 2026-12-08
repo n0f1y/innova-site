@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { evaluateDiagnostic } from "@/app/diagnostics/questionnaire";
 import { sendApplication, telegramConfigured } from "@/lib/telegram";
 
 export const dynamic = "force-dynamic";
@@ -20,13 +21,15 @@ function limited(ip: string): boolean {
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
-  // Пока бот и политика не подключены, заявки не принимаем и сообщаем об этом форме
+  // Приём заявок включается в настройках хостинга.
   if (!telegramConfigured()) return NextResponse.json({ status: "disabled" }, { status: 503 });
 
   // Только с нашего же сайта
   const origin = req.headers.get("origin");
   const host = req.headers.get("host");
-  if (!origin || !host || new URL(origin).host !== host) return NextResponse.json({ status: "forbidden" }, { status: 403 });
+  if (!origin || !host || !URL.canParse(origin) || new URL(origin).host !== host) {
+    return NextResponse.json({ status: "forbidden" }, { status: 403 });
+  }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
   if (limited(ip)) return NextResponse.json({ status: "rate_limited" }, { status: 429 });
@@ -35,12 +38,20 @@ export async function POST(req: Request) {
 
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const json: unknown = await req.json();
+    if (!json || typeof json !== "object" || Array.isArray(json)) {
+      return NextResponse.json({ status: "invalid" }, { status: 400 });
+    }
+    body = json as Record<string, unknown>;
   } catch {
     return NextResponse.json({ status: "invalid" }, { status: 400 });
   }
 
-  // Скрытое поле, которое заполняют только боты: делаем вид, что всё принято
+  const kind = body.kind;
+  if (kind !== undefined && kind !== "diagnostics") {
+    return NextResponse.json({ status: "invalid" }, { status: 400 });
+  }
+  // Сохраняем поведение ловушки для всех форм.
   if (clean(body.website, 100)) return NextResponse.json({ status: "ok" });
 
   const a = {
@@ -52,6 +63,22 @@ export async function POST(req: Request) {
   const valid =
     a.name.length >= 2 && /^[+\d][\d\s()\-]{6,}$/.test(a.phone) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email) && body.consent === true;
   if (!valid) return NextResponse.json({ status: "invalid" }, { status: 400 });
+
+  if (kind === "diagnostics") {
+    const result = evaluateDiagnostic(body.routing, body.diagnosis);
+    if (!result) return NextResponse.json({ status: "invalid" }, { status: 400 });
+
+    const { routes, readiness } = result;
+    const label = { ready: "Зелёная", revise: "Жёлтая", stop: "Красная" }[readiness.status];
+    const message = [
+      `Самодиагностика — ${label} зона.`,
+      readiness.status === "stop" ? "Связь с менеджером не требуется." : "Менеджеру: связаться с кандидатом.",
+      `Маршруты: ${routes.programs.map((program) => program.name).join("; ")}.`,
+      readiness.risks.length ? `Риски: ${readiness.risks.map((risk) => risk.title).join("; ")}.` : "",
+    ].filter(Boolean).join(" ");
+    const ok = await sendApplication({ ...a, message });
+    return ok ? NextResponse.json({ status: "ok", result }) : NextResponse.json({ status: "error" }, { status: 502 });
+  }
 
   const ok = await sendApplication(a);
   return ok ? NextResponse.json({ status: "ok" }) : NextResponse.json({ status: "error" }, { status: 502 });

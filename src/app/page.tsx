@@ -6,6 +6,7 @@ import { Activities } from "@/components/Activities";
 import { Services } from "@/components/Services";
 import { Useful } from "@/components/Useful";
 import { Programs } from "@/components/Programs";
+import { Booking } from "@/components/Booking";
 import { Cases } from "@/components/Cases";
 import { Experts } from "@/components/Experts";
 import { Investments } from "@/components/Investments";
@@ -34,6 +35,7 @@ export default async function Home() {
         <Services />
         <Useful />
         <Programs />
+        <Booking />
         <Cases />
         <Experts />
         <Investments />

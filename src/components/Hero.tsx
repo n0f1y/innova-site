@@ -31,6 +31,12 @@ export function Hero() {
           >
             Смотреть услуги
           </Link>
+          <Link
+            href="/diagnostics"
+            className="inline-flex min-h-12 items-center rounded-full border border-paper/60 px-7 font-bold transition-colors duration-300 hover:border-lime hover:text-lime"
+          >
+            Пройти самодиагностику
+          </Link>
         </div>
       </div>
 
