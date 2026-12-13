@@ -68,6 +68,9 @@ export async function Programs() {
             Оплачивается отдельно: в стоимость тарифов аренда не входит
           </p>
           <p className="mt-3 text-paper/70">Доля от рыночной стоимости аренды растёт по мере развития резидента.</p>
+          <Link href="#booking" className="mt-4 inline-flex min-h-11 items-center font-bold text-lime underline underline-offset-4">
+            Почасовой коворкинг и аренда залов
+          </Link>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
             {rent.map((r) => (
               <li key={r.year}>

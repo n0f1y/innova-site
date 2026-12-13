@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { CONTACT_EMAIL } from "@/data/site";
 import { disclaimer, footerDescription, nav } from "@/data/content";
 import type { FooterInfo } from "@/lib/types";
 import { safeHref } from "@/lib/safe-url";
@@ -10,7 +11,7 @@ import { contactRows } from "@/lib/contact-rows";
 
 const contactLinks = [
   { label: "VK", text: "ВКонтакте", href: "https://vk.ru/innovadar", icon: "/brand/vk.svg" },
-  { label: "E-mail", text: "innovaesg@mail.ru", href: "mailto:innovaesg@mail.ru", icon: "/brand/mailru.svg" },
+  { label: "E-mail", text: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, icon: "/brand/mailru.svg" },
 ];
 
 export function Footer({ siteName, footer }: { siteName: string; footer: FooterInfo }) {
