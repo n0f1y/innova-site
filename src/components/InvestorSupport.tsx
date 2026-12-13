@@ -18,9 +18,9 @@ export function InvestorSupport() {
           </p>
         </div>
 
-        <ul aria-label="Направления поддержки бизнеса" className="list-disc overflow-hidden rounded-2xl bg-paper py-1 text-ink">
+        <ul aria-label="Направления поддержки бизнеса" className="ml-5 list-disc text-paper/90 marker:text-lime sm:ml-6">
           {investorSupport.areas.map((area) => (
-            <li key={area} className="ml-8 border-b border-line py-3 pl-1 pr-4 leading-snug last:border-0 sm:ml-9 sm:py-4 sm:pr-5">
+            <li key={area} className="border-b border-paper/20 py-3 pl-1 leading-relaxed last:border-0 sm:py-4">
               {area}
             </li>
           ))}
