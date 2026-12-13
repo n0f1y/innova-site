@@ -12,7 +12,6 @@ import { Booking } from "@/components/Booking";
 import { Cases } from "@/components/Cases";
 import { Experts } from "@/components/Experts";
 import { Investments } from "@/components/Investments";
-import { InvestorSupport } from "@/components/InvestorSupport";
 import { Blog } from "@/components/Blog";
 import { About } from "@/components/About";
 import { ApplyForm } from "@/components/ApplyForm";
@@ -34,7 +33,7 @@ const website = {
   url: "https://innovadar.ru/",
 };
 
-// Порядок блоков: инвесторам и компаниям → об инкубаторе → почему мы → виды деятельности → услуги → полезно →
+// Порядок блоков: первый экран → почему мы → виды деятельности → услуги → полезно →
 // резидентство → (кейсы, эксперты скрыты, пока пусты) → инвестиции → материалы → о нас → заявка → подвал
 export default async function Home() {
   const { siteName, footer } = await getContent();
@@ -44,7 +43,6 @@ export default async function Home() {
       <HeroBackdrop />
       <Header siteName={siteName} footer={footer} />
       <main>
-        <InvestorSupport />
         <Hero />
         <WhyUs />
         <Activities />

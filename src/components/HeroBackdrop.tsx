@@ -17,12 +17,10 @@ export function HeroBackdrop() {
   const dim = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hero = document.getElementById("top");
     let raf = 0;
     const update = () => {
       raf = 0;
-      const progress = hero ? -hero.getBoundingClientRect().top : window.scrollY;
-      const p = Math.min(1, Math.max(0, progress / (window.innerHeight * 0.9)));
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
       const swap = smooth(0.25, 0.85, p);
       if (first.current) first.current.style.opacity = String(1 - swap);
       if (second.current) second.current.style.opacity = String(swap);

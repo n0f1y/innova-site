@@ -5,7 +5,7 @@ export function InvestorSupport() {
     <section
       id="investors"
       aria-labelledby="investor-support-heading"
-      className="relative z-10 bg-ink/90 px-5 pb-12 pt-28 text-paper sm:px-10 sm:pb-16 sm:pt-32"
+      className="px-5 pb-12 pt-28 text-paper sm:px-10 sm:pb-16 sm:pt-32"
     >
       <div className="mx-auto grid max-w-[100rem] items-start gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 xl:gap-14">
         <div>
@@ -18,9 +18,9 @@ export function InvestorSupport() {
           </p>
         </div>
 
-        <ul aria-label="Направления поддержки бизнеса" className="overflow-hidden rounded-2xl bg-paper text-ink">
+        <ul aria-label="Направления поддержки бизнеса" className="list-disc overflow-hidden rounded-2xl bg-paper py-1 text-ink">
           {investorSupport.areas.map((area) => (
-            <li key={area} className="border-b border-line px-4 py-3 leading-snug last:border-0 sm:px-5 sm:py-4">
+            <li key={area} className="ml-8 border-b border-line py-3 pl-1 pr-4 leading-snug last:border-0 sm:ml-9 sm:py-4 sm:pr-5">
               {area}
             </li>
           ))}
