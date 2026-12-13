@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_BRAND_NAME } from "@/data/site";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,10 +9,9 @@ import { getContent } from "@/lib/content";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { siteName } = await getContent();
-  return { title: `Согласие на обработку персональных данных — ${siteName}` };
-}
+export const metadata: Metadata = {
+  title: `Согласие на обработку персональных данных — ${SITE_BRAND_NAME}`,
+};
 
 export default async function ConsentPage() {
   const { siteName, footer } = await getContent();

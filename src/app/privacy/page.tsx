@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_BRAND_NAME } from "@/data/site";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,10 +9,9 @@ import { getContent } from "@/lib/content";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { siteName } = await getContent();
-  return { title: `Политика конфиденциальности — ${siteName}` };
-}
+export const metadata: Metadata = {
+  title: `Политика конфиденциальности — ${SITE_BRAND_NAME}`,
+};
 
 export default async function PrivacyPage() {
   const { siteName, footer } = await getContent();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_BRAND_NAME } from "@/data/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
@@ -16,9 +17,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const { siteName, services } = await getContent();
+  const { services } = await getContent();
   const service = services.find((s) => s.slug === slug);
-  return { title: service ? `${service.title} — ${siteName}` : siteName };
+  return { title: service ? `${service.title} — ${SITE_BRAND_NAME}` : SITE_BRAND_NAME };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

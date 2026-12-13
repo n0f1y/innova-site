@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { SITE_BRAND_NAME } from "@/data/site";
 import { Header } from "@/components/Header";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Hero } from "@/components/Hero";
@@ -20,12 +22,24 @@ import { getContent } from "@/lib/content";
 // Значение должно быть числом прямо здесь: Next.js не принимает его из общей константы.
 export const revalidate = 60;
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_BRAND_NAME,
+  url: "https://innovadar.ru/",
+};
+
 // Порядок блоков по правкам заказчика: hero → почему мы → виды деятельности → услуги → полезно →
 // резидентство → (кейсы, эксперты скрыты, пока пусты) → инвестиции → материалы → о нас → заявка → подвал
 export default async function Home() {
   const { siteName, footer } = await getContent();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <HeroBackdrop />
       <Header siteName={siteName} footer={footer} />
       <main>

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { SITE_NAME } from "@/data/site";
+import { SITE_BRAND_NAME } from "@/data/site";
 import { getContent } from "@/lib/content";
 import { Questionnaire } from "./Questionnaire";
 
 export const metadata: Metadata = {
-  title: `Самодиагностика стартапов и МСП — ${SITE_NAME}`,
-  description: "Подберите меры поддержки и оцените готовность проекта к подаче заявки.",
+  title: `Самодиагностика стартапов и МСП — ${SITE_BRAND_NAME}`,
+  description: `Опросник ${SITE_BRAND_NAME}: подберите меры поддержки и оцените готовность проекта к подаче заявки.`,
   alternates: { canonical: "https://innovadar.ru/diagnostics" },
 };
 
