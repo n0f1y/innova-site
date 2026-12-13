@@ -15,7 +15,7 @@ export function InvestorSupport() {
           <div>
             <p className="mb-3 text-sm font-bold uppercase tracking-wide text-muted">Инвесторам и компаниям</p>
             <Heading id="investor-support-heading" className="max-w-3xl !text-[clamp(2rem,4.2vw,4.35rem)]">
-              Помогаем крупному и среднему бизнесу расти устойчиво
+              {investorSupport.title}
             </Heading>
             <p className="mt-5 max-w-xl text-lg font-medium leading-snug sm:text-xl">{investorSupport.lead}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -38,9 +38,8 @@ export function InvestorSupport() {
 
         <ul aria-label="Направления поддержки бизнеса" className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-12 md:grid-cols-6">
           {investorSupport.areas.map((area, index) => (
-            <li key={area.title} className={`bg-white p-5 sm:p-6 ${index < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
-              <h3 className="text-xl font-extrabold leading-tight tracking-tight">{area.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink/85">{area.text}</p>
+            <li key={area} className={`bg-white p-5 sm:p-6 ${index < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <p className="leading-relaxed text-ink/85">{area}</p>
             </li>
           ))}
         </ul>
