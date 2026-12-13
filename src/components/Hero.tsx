@@ -10,17 +10,11 @@ export function Hero() {
   return (
     <section id="top" className="relative z-10 flex min-h-svh flex-col text-paper">
       <div className="mx-auto flex w-full max-w-[100rem] flex-1 flex-col justify-end px-5 pb-14 pt-32 sm:px-10">
-        <Link
-          href="#investors"
-          className="mb-5 inline-flex min-h-11 w-fit items-center rounded-full border border-lime bg-ink/85 px-5 py-2 font-bold text-lime transition-colors hover:bg-lime hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
-        >
-          Инвесторам и компаниям
-        </Link>
         <p className="mb-5 max-w-3xl text-sm font-bold uppercase tracking-wide text-lime">{hero.eyebrow}</p>
 
-        <h1 className={`text-[clamp(1.7rem,7.2vw,6.5rem)] font-bold uppercase leading-[0.98] tracking-tight [text-wrap:balance] ${shadow}`}>
+        <h2 className={`text-[clamp(1.7rem,7.2vw,6.5rem)] font-bold uppercase leading-[0.98] tracking-tight [text-wrap:balance] ${shadow}`}>
           {hero.title}
-        </h1>
+        </h2>
 
         <p className={`mt-8 max-w-2xl text-lg font-medium leading-snug sm:text-xl ${shadow}`}>{hero.lead}</p>
 

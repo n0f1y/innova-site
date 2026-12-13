@@ -34,7 +34,7 @@ const website = {
   url: "https://innovadar.ru/",
 };
 
-// Порядок блоков: первый экран → инвесторам и компаниям → почему мы → виды деятельности → услуги → полезно →
+// Порядок блоков: инвесторам и компаниям → об инкубаторе → почему мы → виды деятельности → услуги → полезно →
 // резидентство → (кейсы, эксперты скрыты, пока пусты) → инвестиции → материалы → о нас → заявка → подвал
 export default async function Home() {
   const { siteName, footer } = await getContent();
@@ -44,8 +44,8 @@ export default async function Home() {
       <HeroBackdrop />
       <Header siteName={siteName} footer={footer} />
       <main>
-        <Hero />
         <InvestorSupport />
+        <Hero />
         <WhyUs />
         <Activities />
         <Services />
