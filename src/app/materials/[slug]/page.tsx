@@ -4,14 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { RichText, type Block } from "@/components/RichText";
+import { RichText } from "@/components/RichText";
+import { bundledArticles } from "@/data/articles";
 import { getContent } from "@/lib/content";
 import { sanityFetch } from "@/lib/sanity";
+import type { Material } from "@/lib/types";
 
 // Материалы блога обновляются вместе с контентом; новые материалы из панели открываются по первому запросу
 export const revalidate = 60;
-
-type Material = { kind: "article" | "guide" | "news"; title: string; date?: string; body: Block[] };
 
 const QUERY = `*[_type == "article" && slug.current == $slug && count(body) > 0][0]{
   kind, title, date,
@@ -21,7 +21,8 @@ const QUERY = `*[_type == "article" && slug.current == $slug && count(body) > 0]
 const kindLabel = { article: "Статья", guide: "Гайд", news: "Новость инкубатора" } as const;
 
 async function getMaterial(slug: string) {
-  return sanityFetch<Material | null>(QUERY, { slug });
+  const published = await sanityFetch<Material | null>(QUERY, { slug });
+  return published ?? bundledArticles.find((article) => article.slug === slug);
 }
 
 export async function generateStaticParams() {
@@ -32,7 +33,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const material = await getMaterial(slug);
-  return { title: material ? `${material.title} — ${SITE_BRAND_NAME}` : SITE_BRAND_NAME };
+  if (!material) return { title: SITE_BRAND_NAME };
+  return {
+    title: `${material.title} — ${SITE_BRAND_NAME}`,
+    alternates: { canonical: `/materials/${slug}` },
+  };
 }
 
 export default async function MaterialPage({ params }: { params: Promise<{ slug: string }> }) {

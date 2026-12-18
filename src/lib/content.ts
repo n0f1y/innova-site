@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { bundledArticles } from "@/data/articles";
 import { services as localServices } from "@/data/services";
 import * as local from "@/data/content";
 import { SITE_NAME } from "@/data/site";
@@ -17,7 +18,11 @@ const defaults: SiteContent = {
   experts: [],
   cases: [],
   videos: [],
-  blog: { articles: local.blog.articles, guides: local.blog.guides, news: local.blog.news },
+  blog: {
+    articles: [...bundledArticles.map(({ title, slug }) => ({ title, slug })), ...local.blog.articles],
+    guides: local.blog.guides,
+    news: local.blog.news,
+  },
 };
 
 // Один запрос на страницу: cache() не даёт блокам запрашивать контент повторно

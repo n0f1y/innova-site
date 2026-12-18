@@ -49,7 +49,7 @@ const photoUrl = (url?: string, width = 1600) => (url ? `${url}?w=${width}&auto=
 const formatDate = (iso?: string) => (iso ? iso.split("-").reverse().join(".") : "");
 
 // Сводим ответ Sanity к данным сайта. Одиночные поля настроек при отсутствии берём из запасных данных,
-// списки (услуги, эксперты, кейсы, материалы) показываем ровно так, как их оставил владелец, даже пустыми.
+// списки из панели сохраняем, опубликованные в ней статьи имеют приоритет по адресу.
 export function mapRemote(remote: Remote, defaults: SiteContent): SiteContent {
   const s = remote.settings;
 
@@ -82,6 +82,12 @@ export function mapRemote(remote: Remote, defaults: SiteContent): SiteContent {
   }));
 
   const articles = remote.articles ?? [];
+  const bundledArticles = defaults.blog.articles.filter(({ slug }) =>
+    slug && !articles.some((article) => article.slug === slug && article.hasBody),
+  );
+  const listedArticles = articles.filter((article) =>
+    article.kind === "article" && !bundledArticles.some(({ slug }) => slug === article.slug),
+  );
   // Ссылка на материал есть, только если у него задан адрес и написан текст
   const item = (a: (typeof articles)[number]): BlogItem => ({
     title: a.title,
@@ -105,7 +111,7 @@ export function mapRemote(remote: Remote, defaults: SiteContent): SiteContent {
     cases,
     videos: (remote.videos ?? []).map((v) => ({ title: v.title, url: v.url, poster: photoUrl(v.poster, 1200) })),
     blog: {
-      articles: articles.filter((a) => a.kind === "article").map(item),
+      articles: [...bundledArticles, ...listedArticles.map(item)],
       guides: articles.filter((a) => a.kind === "guide").map(item),
       news: articles.filter((a) => a.kind === "news").map(item),
     },

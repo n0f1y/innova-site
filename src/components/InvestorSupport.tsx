@@ -1,5 +1,6 @@
 import { investorSupport } from "@/data/content";
 import { PARTNERSHIP_FORM_ID } from "@/data/partnership";
+import { LOCAL_PHONE, TOLL_FREE_PHONE } from "@/data/site";
 
 export function InvestorSupport() {
   return (
@@ -21,12 +22,19 @@ export function InvestorSupport() {
             <p className="text-base leading-relaxed text-paper/90 sm:text-lg">
               Для выгодных условий и предложений свяжитесь с Вашим персональным менеджером в ИННОВАДАРе по телефону{" "}
               <a
-                href="tel:88003029441"
+                href={TOLL_FREE_PHONE.href}
                 className="mt-2 block w-fit whitespace-nowrap text-[clamp(1.75rem,4.5vw,3rem)] font-extrabold leading-tight tracking-tight text-lime hover:underline underline-offset-4"
               >
-                8 800 302-94-41
+                {TOLL_FREE_PHONE.value}
               </a>
+              <span className="mt-1 block text-sm text-paper/75">{TOLL_FREE_PHONE.note}</span>
             </p>
+            <a
+              href={LOCAL_PHONE.href}
+              className="mt-3 block w-fit whitespace-nowrap text-lg font-bold underline decoration-lime underline-offset-4 hover:text-lime sm:text-xl"
+            >
+              {LOCAL_PHONE.value}
+            </a>
             <a
               href={`#${PARTNERSHIP_FORM_ID}`}
               className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-6 py-3 text-center font-bold leading-tight text-ink transition-colors hover:bg-paper"

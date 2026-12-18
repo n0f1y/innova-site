@@ -41,6 +41,7 @@ export function Footer({ siteName, footer }: { siteName: string; footer: FooterI
                   ) : (
                     r.value
                   )}
+                  {r.note && <span className="block text-xs text-paper/70">{r.note}</span>}
                 </dd>
               </div>
             ))}
