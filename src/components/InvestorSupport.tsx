@@ -1,4 +1,5 @@
 import { investorSupport } from "@/data/content";
+import { PARTNERSHIP_FORM_ID } from "@/data/partnership";
 
 export function InvestorSupport() {
   return (
@@ -16,6 +17,24 @@ export function InvestorSupport() {
           <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/90 sm:mt-5 sm:text-lg">
             {investorSupport.lead}
           </p>
+          <div className="mt-7 max-w-xl border-t border-paper/20 pt-6 sm:mt-8">
+            <p className="text-base leading-relaxed text-paper/90 sm:text-lg">
+              Для выгодных условий и предложений свяжитесь с Вашим персональным менеджером в ИННОВАДАРе по телефону{" "}
+              <a
+                href="tel:88003029441"
+                className="mt-2 block w-fit whitespace-nowrap text-[clamp(1.75rem,4.5vw,3rem)] font-extrabold leading-tight tracking-tight text-lime hover:underline underline-offset-4"
+              >
+                8 800 302-94-41
+              </a>
+            </p>
+            <a
+              href={`#${PARTNERSHIP_FORM_ID}`}
+              className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-6 py-3 text-center font-bold leading-tight text-ink transition-colors hover:bg-paper"
+            >
+              Перейти к форме записи
+            </a>
+            <p className="mt-2 text-sm leading-snug text-paper/75">Для инвесторов, меценатов и корпораций</p>
+          </div>
         </div>
 
         <ul aria-label="Направления поддержки бизнеса" className="ml-5 list-disc text-paper/90 marker:text-lime sm:ml-6">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PARTNERSHIP_FORM_ID, partnershipRoles } from "@/data/partnership";
 import { Eyebrow, Heading } from "./Heading";
 
 const field =
@@ -19,8 +20,9 @@ function Label({ children, required }: { children: React.ReactNode; required?: b
 type State = "idle" | "sending" | "sent" | "disabled" | "error";
 
 // Заявка уходит на /api/apply. Пока приём не включён на сервере, форма честно сообщает об этом
-export function ApplyForm() {
+export function ApplyForm({ variant = "residency" }: { variant?: "residency" | "partnership" }) {
   const [state, setState] = useState<State>("idle");
+  const isPartnership = variant === "partnership";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,6 +39,7 @@ export function ApplyForm() {
           message: f.get("message"),
           website: f.get("website"),
           consent: f.get("consent") === "on",
+          ...(isPartnership ? { kind: "partnership", role: f.get("role") } : {}),
         }),
       });
       setState(res.ok ? "sent" : res.status === 503 ? "disabled" : "error");
@@ -46,13 +49,15 @@ export function ApplyForm() {
   }
 
   return (
-    <section id="apply" className="relative z-10 scroll-mt-20 border-t border-paper/15 bg-ink text-paper">
+    <section id={isPartnership ? PARTNERSHIP_FORM_ID : "apply"} className="relative z-10 scroll-mt-20 border-t border-paper/15 bg-ink text-paper">
       <div className="mx-auto grid max-w-[100rem] grid-cols-1 gap-12 px-5 py-24 sm:px-10 lg:grid-cols-2">
         <div>
-          <Eyebrow className="text-lime">Заявка резидента</Eyebrow>
-          <Heading>Стать резидентом</Heading>
+          <Eyebrow className="text-lime">{isPartnership ? "Инвесторам, меценатам и корпорациям" : "Заявка резидента"}</Eyebrow>
+          <Heading>{isPartnership ? "Запись на встречу" : "Стать резидентом"}</Heading>
           <p className="mt-6 max-w-md text-lg font-medium leading-snug text-paper/80">
-            Оставьте контакты — мы свяжемся с вами и подберём программу и тариф.
+            {isPartnership
+              ? "Оставьте контакты, и менеджер свяжется с вами, чтобы обсудить сотрудничество и согласовать время встречи."
+              : "Оставьте контакты — мы свяжемся с вами и подберём программу и тариф."}
           </p>
         </div>
 
@@ -67,6 +72,15 @@ export function ApplyForm() {
           <form onSubmit={submit} className="space-y-5">
             {/* Ловушка для ботов: людям не видна */}
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+            {isPartnership && (
+              <label className="block text-sm font-bold uppercase tracking-wide">
+                <Label required>Кого вы представляете</Label>
+                <select required name="role" defaultValue="" className={`${field} [color-scheme:dark]`}>
+                  <option value="" disabled>Выберите вариант</option>
+                  {partnershipRoles.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+            )}
             <label className="block text-sm font-bold uppercase tracking-wide">
               <Label required>Имя</Label>
               <input required name="name" autoComplete="name" className={field} placeholder="Как к вам обращаться" />
@@ -80,8 +94,13 @@ export function ApplyForm() {
               <input required type="email" name="email" autoComplete="email" className={field} placeholder="name@mail.ru" />
             </label>
             <label className="block text-sm font-bold uppercase tracking-wide">
-              <Label>О проекте</Label>
-              <textarea name="message" rows={4} className={`${field} py-3`} placeholder="Коротко о вашем стартапе" />
+              <Label>{isPartnership ? "Тема встречи" : "О проекте"}</Label>
+              <textarea
+                name="message"
+                rows={4}
+                className={`${field} py-3`}
+                placeholder={isPartnership ? "Что вы хотите обсудить?" : "Коротко о вашем стартапе"}
+              />
             </label>
             <label className="flex items-start gap-3 text-sm font-medium text-paper/80">
               <input required type="checkbox" name="consent" className="mt-1 size-5 accent-lime" />

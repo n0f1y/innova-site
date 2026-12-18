@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { evaluateDiagnostic } from "@/app/diagnostics/questionnaire";
+import { partnershipRoles } from "@/data/partnership";
 import { sendApplication, telegramConfigured } from "@/lib/telegram";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ export async function POST(req: Request) {
   }
 
   const kind = body.kind;
-  if (kind !== undefined && kind !== "diagnostics") {
+  if (kind !== undefined && kind !== "diagnostics" && kind !== "partnership") {
     return NextResponse.json({ status: "invalid" }, { status: 400 });
   }
   // Сохраняем поведение ловушки для всех форм.
@@ -78,6 +79,16 @@ export async function POST(req: Request) {
     ].filter(Boolean).join(" ");
     const ok = await sendApplication({ ...a, message });
     return ok ? NextResponse.json({ status: "ok", result }) : NextResponse.json({ status: "error" }, { status: 502 });
+  }
+
+  if (kind === "partnership") {
+    const role = partnershipRoles.find(({ value }) => value === body.role);
+    if (!role) return NextResponse.json({ status: "invalid" }, { status: 400 });
+
+    const summary = `Запись на встречу с менеджером — ${role.label}.`;
+    a.message = a.message
+      ? `${summary}\nТема встречи: ${a.message}`.slice(0, 1500)
+      : summary;
   }
 
   const ok = await sendApplication(a);
