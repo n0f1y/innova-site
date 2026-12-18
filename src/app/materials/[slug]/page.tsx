@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RichText } from "@/components/RichText";
-import { bundledArticles } from "@/data/articles";
+import { bundledMaterials } from "@/data/materials";
 import { getContent } from "@/lib/content";
 import { sanityFetch } from "@/lib/sanity";
 import type { Material } from "@/lib/types";
@@ -22,7 +22,7 @@ const kindLabel = { article: "Статья", guide: "Гайд", news: "Ново�
 
 async function getMaterial(slug: string) {
   const published = await sanityFetch<Material | null>(QUERY, { slug });
-  return published ?? bundledArticles.find((article) => article.slug === slug);
+  return published ?? bundledMaterials.find((material) => material.slug === slug);
 }
 
 export async function generateStaticParams() {

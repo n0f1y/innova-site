@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { bundledArticles } from "@/data/articles";
+import { bundledMaterials } from "@/data/materials";
 import { services as localServices } from "@/data/services";
 import * as local from "@/data/content";
 import { SITE_NAME } from "@/data/site";
@@ -19,8 +19,8 @@ const defaults: SiteContent = {
   cases: [],
   videos: [],
   blog: {
-    articles: [...bundledArticles.map(({ title, slug }) => ({ title, slug })), ...local.blog.articles],
-    guides: local.blog.guides,
+    articles: [...bundledMaterials.filter(({ kind }) => kind === "article").map(({ title, slug }) => ({ title, slug })), ...local.blog.articles],
+    guides: [...bundledMaterials.filter(({ kind }) => kind === "guide").map(({ title, slug }) => ({ title, slug })), ...local.blog.guides],
     news: local.blog.news,
   },
 };

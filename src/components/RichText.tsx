@@ -1,11 +1,11 @@
 import { safeHref } from "@/lib/safe-url";
 
-// Вывод текста материала из панели (Portable Text). Поддерживаются только знакомые элементы:
-// абзацы, заголовки, цитаты, списки, жирный, курсив, ссылки и картинки. Всё остальное игнорируется.
+// Вывод материалов в формате Portable Text и таблиц из статических материалов.
 type Span = { _type: "span"; text: string; marks?: string[] };
 type MarkDef = { _key: string; _type: string; href?: string };
 export type Block =
   | { _type: "block"; _key: string; style?: string; listItem?: "bullet" | "number"; children?: Span[]; markDefs?: MarkDef[] }
+  | { _type: "table"; _key: string; label: string; columns: string[]; rows: string[][] }
   | { _type: "image"; _key: string; url?: string; alt?: string };
 
 function Inline({ block }: { block: Extract<Block, { _type: "block" }> }) {
@@ -33,11 +33,46 @@ function Inline({ block }: { block: Extract<Block, { _type: "block" }> }) {
   );
 }
 
+function MaterialTable({ table }: { table: Extract<Block, { _type: "table" }> }) {
+  const isWide = table.columns.length > 2;
+  return (
+    <div
+      role="region"
+      aria-label={table.label}
+      tabIndex={isWide ? 0 : undefined}
+      className="my-7 overflow-x-auto rounded-xl border border-paper/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+    >
+      <table className={`w-full text-left text-sm leading-snug sm:text-base ${isWide ? "min-w-[36rem]" : ""}`}>
+        <caption className="sr-only">{table.label}</caption>
+        <thead className="bg-paper/10 text-lime">
+          <tr>
+            {table.columns.map((column) => <th key={column} scope="col" className="px-3 py-3 align-top sm:px-4">{column}</th>)}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-paper/20">
+          {table.rows.map(([heading, ...cells]) => (
+            <tr key={heading}>
+              <th scope="row" className="px-3 py-3 align-top font-bold sm:px-4">{heading}</th>
+              {cells.map((cell, index) => <td key={table.columns[index + 1]} className="px-3 py-3 align-top sm:px-4">{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function RichText({ blocks }: { blocks: Block[] }) {
   const out: React.ReactNode[] = [];
   let i = 0;
   while (i < blocks.length) {
     const b = blocks[i];
+
+    if (b._type === "table") {
+      out.push(<MaterialTable key={b._key} table={b} />);
+      i++;
+      continue;
+    }
 
     if (b._type === "image") {
       if (b.url) {
